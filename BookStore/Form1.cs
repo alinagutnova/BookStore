@@ -19,17 +19,17 @@ namespace BookStore
             cart = new Cart(user);
 
             catalog = new Catalog("warehouse.csv");
-            ListViewItem[] items = new ListViewItem[catalog.Count];
-            for (int i = 0; i < catalog.Count; i++)
+            Catalog copy = new Catalog("warehouse.csv");
+            int cmp = catalog.CompareTo(copy);
+            foreach (Product item in catalog)
             {
-                var item = catalog[i];
                 ListViewItem list_item = new ListViewItem(item.Id.ToString());
                 list_item.SubItems.Add(item.Name);
                 list_item.SubItems.Add(item.Description);
                 list_item.SubItems.Add(item.Price.ToString());
-                items[i] = list_item;
+                listViewProducts.Items.Add(list_item);
             }
-            listViewProducts.Items.AddRange(items);
+
         }
 
         private void listViewProducts_MouseClick(object sender, MouseEventArgs e)
@@ -61,6 +61,11 @@ namespace BookStore
         {
             Form form = new FormCart(cart);
             form.ShowDialog();
+        }
+
+        private void listViewProducts_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

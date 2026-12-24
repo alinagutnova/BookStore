@@ -48,12 +48,14 @@
             listViewProducts.Dock = DockStyle.Left;
             listViewProducts.FullRowSelect = true;
             listViewProducts.Location = new Point(0, 0);
+            listViewProducts.Margin = new Padding(3, 4, 3, 4);
             listViewProducts.MultiSelect = false;
             listViewProducts.Name = "listViewProducts";
-            listViewProducts.Size = new Size(419, 450);
+            listViewProducts.Size = new Size(478, 600);
             listViewProducts.TabIndex = 0;
             listViewProducts.UseCompatibleStateImageBehavior = false;
             listViewProducts.View = View.Details;
+            listViewProducts.SelectedIndexChanged += listViewProducts_SelectedIndexChanged;
             listViewProducts.MouseClick += listViewProducts_MouseClick;
             // 
             // columnHeader1
@@ -79,25 +81,27 @@
             // labelCost
             // 
             labelCost.AutoSize = true;
-            labelCost.Location = new Point(429, 223);
+            labelCost.Location = new Point(490, 297);
             labelCost.Name = "labelCost";
-            labelCost.Size = new Size(0, 15);
+            labelCost.Size = new Size(0, 20);
             labelCost.TabIndex = 3;
             // 
             // pictureBoxImageProduct
             // 
-            pictureBoxImageProduct.Location = new Point(425, 0);
+            pictureBoxImageProduct.Location = new Point(486, 0);
+            pictureBoxImageProduct.Margin = new Padding(3, 4, 3, 4);
             pictureBoxImageProduct.Name = "pictureBoxImageProduct";
-            pictureBoxImageProduct.Size = new Size(152, 198);
+            pictureBoxImageProduct.Size = new Size(174, 264);
             pictureBoxImageProduct.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxImageProduct.TabIndex = 2;
             pictureBoxImageProduct.TabStop = false;
             // 
             // buttonAddCart
             // 
-            buttonAddCart.Location = new Point(429, 395);
+            buttonAddCart.Location = new Point(490, 527);
+            buttonAddCart.Margin = new Padding(3, 4, 3, 4);
             buttonAddCart.Name = "buttonAddCart";
-            buttonAddCart.Size = new Size(154, 23);
+            buttonAddCart.Size = new Size(176, 31);
             buttonAddCart.TabIndex = 4;
             buttonAddCart.Text = "Добавить в корзину";
             buttonAddCart.UseVisualStyleBackColor = true;
@@ -106,9 +110,10 @@
             // pictureBoxShowCart
             // 
             pictureBoxShowCart.Image = (Image)resources.GetObject("pictureBoxShowCart.Image");
-            pictureBoxShowCart.Location = new Point(615, 0);
+            pictureBoxShowCart.Location = new Point(801, 13);
+            pictureBoxShowCart.Margin = new Padding(3, 4, 3, 4);
             pictureBoxShowCart.Name = "pictureBoxShowCart";
-            pictureBoxShowCart.Size = new Size(41, 37);
+            pictureBoxShowCart.Size = new Size(47, 49);
             pictureBoxShowCart.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxShowCart.TabIndex = 5;
             pictureBoxShowCart.TabStop = false;
@@ -116,14 +121,15 @@
             // 
             // FormShop
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(pictureBoxShowCart);
             Controls.Add(buttonAddCart);
             Controls.Add(labelCost);
             Controls.Add(pictureBoxImageProduct);
             Controls.Add(listViewProducts);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormShop";
             Text = "Интернет магазин \"Букинист\"";
             Load += FormShop_Load;
